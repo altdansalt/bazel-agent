@@ -1,0 +1,8 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "recorder",
+    srcs = ["recorder.go"],
+    importpath = "github.com/dstowell/bazel-agent/internal/recorder",
+    visibility = ["//:__subpackages__"],
+)

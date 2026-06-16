@@ -2,6 +2,25 @@
 
 Running journal, newest first.
 
+## 2026-06-16 — Audit-trail backbone (workspace + recorder)
+
+**Done**
+
+- `internal/workspace`: git worktree/branch per run. `Add` creates the worktree
+  on a fresh branch from a base ref; `CommitAll` stages-and-commits (one commit
+  per edit) returning the hash; `Revert` is the only undo (no reset anywhere).
+- `internal/recorder`: writes `trace.jsonl` (prompt/assistant/thinking/
+  tool_use/tool_result/usage/commit events) and `bazel.jsonl` (one record per
+  invocation, with captured stdout/stderr files). Every record is stamped with
+  the current worktree HEAD, tying all three streams to a tree state.
+- Both packages build under Bazel.
+
+**Next**
+
+- `internal/tools`: read/grep, then edit (→ commit), then bazel (flag-controlled).
+- `internal/agent`: the tool-use loop.
+- Wire it all in `cmd/agent` and do a first headless run.
+
 ## 2026-06-16 — LLM adapter layer
 
 **Done**
