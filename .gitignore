@@ -1,0 +1,6 @@
+# Bazel
+/bazel-*
+
+# Local scratch
+/scratch/
+*.log

@@ -1,0 +1,9 @@
+# Keep builds reproducible and quiet-ish.
+common --enable_bzlmod
+
+build --incompatible_strict_action_env
+test --test_output=errors
+
+# Static, hermetic Go binaries: no cgo, pure Go, statically linked.
+build --@rules_go//go/config:pure
+build --@rules_go//go/config:static
