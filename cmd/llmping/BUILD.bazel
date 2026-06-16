@@ -1,0 +1,15 @@
+load("@rules_go//go:def.bzl", "go_binary", "go_library")
+
+go_library(
+    name = "llmping_lib",
+    srcs = ["main.go"],
+    importpath = "github.com/dstowell/bazel-agent/cmd/llmping",
+    visibility = ["//visibility:private"],
+    deps = ["//internal/llm"],
+)
+
+go_binary(
+    name = "llmping",
+    embed = [":llmping_lib"],
+    visibility = ["//visibility:public"],
+)

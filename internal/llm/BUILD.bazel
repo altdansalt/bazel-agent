@@ -1,0 +1,13 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "llm",
+    srcs = [
+        "anthropic.go",
+        "client.go",
+        "openai.go",
+        "types.go",
+    ],
+    importpath = "github.com/dstowell/bazel-agent/internal/llm",
+    visibility = ["//:__subpackages__"],
+)
