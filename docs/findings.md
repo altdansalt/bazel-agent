@@ -35,14 +35,16 @@ Requested vs. actually on the gateway (Fireworks `accounts/fireworks/models/`):
 | GLM-5.1          | `glm-5p1`             | ✅        |
 | Kimi K2.7 Code   | `kimi-k2p7-code`      | ✅        |
 | DeepSeek V4 Pro  | `deepseek-v4-pro`     | ✅        |
-| Devstral 2       | —                     | ❌ absent |
+| Devstral 2       | `qwen3p7-plus` (sub)  | ❌ → ✅   |
 
-Other potentially useful test models present: `deepseek-v4-flash`,
-`kimi-k2p5`, `kimi-k2p6`, `minimax-m2p5/m2p7/m3`, `qwen3p6-plus`,
-`qwen3p7-plus`, `gpt-oss-20b/120b`. Cheap Anthropic option: `claude-haiku-4-5`.
+Devstral 2 is not on the gateway; per user decision the substitute is
+**Qwen3.7 Plus** (`qwen3p7-plus`). The default model for the first end-to-end
+headless run is **Kimi K2.7 Code** (`kimi-k2p7-code`).
 
-> **Note:** Devstral 2 is not available on the gateway. Need guidance on a
-> substitute (DeepSeek V4 Flash and Qwen3.6 Plus are candidates).
+Testing lineup: `kimi-k2p7-code` (default), `glm-5p1`, `deepseek-v4-pro`,
+`qwen3p7-plus`. Other models present if needed: `deepseek-v4-flash`,
+`kimi-k2p5/k2p6`, `minimax-m2p5/m2p7/m3`, `qwen3p6-plus`, `gpt-oss-20b/120b`,
+and the cheap Anthropic option `claude-haiku-4-5`.
 
 ### Observation: GLM-5.1 reasoning leakage
 

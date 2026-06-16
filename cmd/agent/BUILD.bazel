@@ -5,6 +5,13 @@ go_library(
     srcs = ["main.go"],
     importpath = "github.com/dstowell/bazel-agent/cmd/agent",
     visibility = ["//visibility:private"],
+    deps = [
+        "//internal/agent",
+        "//internal/llm",
+        "//internal/recorder",
+        "//internal/tools",
+        "//internal/workspace",
+    ],
 )
 
 go_binary(

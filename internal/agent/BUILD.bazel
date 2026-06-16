@@ -1,0 +1,13 @@
+load("@rules_go//go:def.bzl", "go_library")
+
+go_library(
+    name = "agent",
+    srcs = ["agent.go"],
+    importpath = "github.com/dstowell/bazel-agent/internal/agent",
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//internal/llm",
+        "//internal/recorder",
+        "//internal/tools",
+    ],
+)

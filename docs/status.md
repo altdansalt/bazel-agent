@@ -2,6 +2,39 @@
 
 Running journal, newest first.
 
+## 2026-06-16 — Tools + agent loop: first headless runs work end-to-end
+
+**Done**
+
+- `internal/tools`: the fixed tool set — `read_file`, `grep` (RE2, stdlib walk,
+  skips .git/binary), `write_file`, `edit_file` (both commit per change), and
+  `bazel`. File tools are confined to the worktree (`resolveInWorkspace`); the
+  `bazel` tool validates the command against an allowlist, rejects flags that
+  relocate the output base or run arbitrary programs, forces `--color=no
+  --noshow_progress`, captures stdout/stderr to logs, and records every
+  invocation. Unit tests cover path confinement and the forbidden-flag guard.
+- `internal/agent`: provider-agnostic tool-use loop with a default system
+  prompt; emits prompt/assistant/thinking/tool_use/tool_result/usage events.
+- `cmd/agent`: full wiring — flags, run-id, worktree creation, `meta.json`,
+  recorder, registry, loop; prints a run summary.
+- **Verified two live headless runs** against a throwaway target repo using
+  `kimi-k2p7-code`:
+  1. write_file + read_file → one commit; trace events correctly tied to
+     base/new commit hashes.
+  2. write_file + `bazel build //:hello` → forced flags applied, `bazel.jsonl`
+     records argv/exit/duration/commit, output captured to `bazel-logs/`.
+
+Decisions applied: substitute **Qwen3.7 Plus** for Devstral 2; default model
+**Kimi K2.7 Code**. See [findings.md](findings.md).
+
+**Next**
+
+- Decide and document the bazel sandboxing posture (build/test run arbitrary
+  code — see architecture "Open questions").
+- A `bazel run` policy (currently allowed; it executes code).
+- Convenience: a `run.md`/quickstart and maybe a trace pretty-printer.
+- Exercise the remaining test models (glm-5p1, deepseek-v4-pro, qwen3p7-plus).
+
 ## 2026-06-16 — Audit-trail backbone (workspace + recorder)
 
 **Done**

@@ -1,0 +1,24 @@
+load("@rules_go//go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "tools",
+    srcs = [
+        "bazel.go",
+        "files.go",
+        "tail.go",
+        "tools.go",
+    ],
+    importpath = "github.com/dstowell/bazel-agent/internal/tools",
+    visibility = ["//:__subpackages__"],
+    deps = [
+        "//internal/llm",
+        "//internal/recorder",
+        "//internal/workspace",
+    ],
+)
+
+go_test(
+    name = "tools_test",
+    srcs = ["tools_test.go"],
+    embed = [":tools"],
+)
